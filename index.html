@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إلى نورين — من أحمد ✨</title>
+  <style>
+    :root {
+      --bg-1: #090b14;
+      --bg-2: #17122a;
+      --card: rgba(20, 22, 38, 0.78);
+      --border: rgba(255, 255, 255, 0.13);
+      --gold: #f6c96b;
+      --rose: #ff7eb3;
+      --mint: #6ef3c5;
+      --violet: #a78bfa;
+      --text: #f8fafc;
+      --muted: #b8c0dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 126, 179, 0.2), transparent 44%),
+        radial-gradient(circle at 82% 82%, rgba(110, 243, 197, 0.15), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(167, 139, 250, 0.12), transparent 60%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 14px;
+      overflow-x: hidden;
+    }
+
+    /* خلفية النجوم الخفيفة */
+    .ambient-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.35;
+      animation: twinkle ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.7); }
+      to { opacity: 0.85; transform: scale(1.25); }
+    }
+
+    /* طبقة الكونفيتي */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      animation: fall 1.8s ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.4); opacity: 0; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(246, 201, 107, 0.12);
+      border: 1px solid rgba(246, 201, 107, 0.35);
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: clamp(27px, 6vw, 35px);
+      font-weight: 900;
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fff, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* الظرف السري التفاعلي */
+    .envelope-box {
+      background: linear-gradient(145deg, rgba(255, 126, 179, 0.12), rgba(246, 201, 107, 0.08));
+      border: 1px dashed rgba(246, 201, 107, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .env-icon {
+      font-size: 38px;
+      display: inline-block;
+      margin-bottom: 6px;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-box.open .env-icon {
+      transform: scale(1.15) rotate(-6deg);
+    }
+
+    .env-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .secret-letter {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--text);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .envelope-box.open .secret-letter {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* صندوق الرسايل المتجددة */
+    .mood-card {
+      background: rgba(9, 11, 20, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 14px;
+      transition: transform 0.22s ease;
+    }
+
+    .mood-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint);
+    }
+
+    .mood-text {
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    /* أزرار التحكم */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 15px;
+      padding: 12px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      grid-column: 1 / -1;
+      color: #0b0d17;
+      background: linear-gradient(135deg, var(--gold), #ff9ec7);
+      box-shadow: 0 10px 26px rgba(255, 126, 179, 0.28);
+    }
+
+    .btn-soft {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    /* لعبة تفقّع النجوم */
+    .panel {
+      display: none;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: rgba(9, 11, 20, 0.55);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .panel.show { display: block; }
+
+    .star-arena {
+      position: relative;
+      height: 155px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(167, 139, 250, 0.16), rgba(9, 11, 20, 0.8));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 10px;
+    }
+
+    .pop-star {
+      position: absolute;
+      font-size: 28px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+      animation: bob 2.4s ease-in-out infinite alternate;
+    }
+
+    .pop-star:active { transform: scale(1.4); }
+
+    @keyframes bob {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-10px); }
+    }
+
+    .pop-result {
+      text-align: center;
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 700;
+      min-height: 22px;
+    }
+
+    /* تمرين التنفس */
+    .breath-wrap {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .breath-circle {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--mint), rgba(110, 243, 197, 0.15));
+      box-shadow: 0 0 28px rgba(110, 243, 197, 0.35);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.75); opacity: 0.7; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    .breath-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--mint);
+    }
+
+    .footer {
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: var(--gold);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-stars" id="ambientStars"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <main class="wrapper">
+    <div class="top-bar">
+      <span class="badge">✨ رسالة مخصوص لنورين</span>
+      <button type="button" class="sound-btn" id="soundToggle">🔊 صوت</button>
+    </div>
+
+    <h1>روقِي يا نورين.. مش مستاهلة 🌙</h1>
+    <p class="lead">
+      أي حاجة مزعلاكي دلوقتي هيعدي وقتها وتبقى مجرد حكاية نضحك عليها بعدين. خديلك دقيقتين هنا، وافصلي شوية.
+    </p>
+
+    <!-- الظرف السري -->
+    <section class="envelope-box" id="envelopeBox" role="button" tabindex="0">
+      <div class="env-icon" id="envIcon">💌</div>
+      <div class="env-label" id="envLabel">اضغطي هنا عشان تفتحي الظرف</div>
+      <div class="secret-letter">
+        بصراحة، سواء كنتِ بتهزري أو متضايقة أو في حالة صمت كده، وجودك دايماً بيفرق. ولو الدنيا قفلت معاكي في يوم، اعتبري الصفحة دي تذكير لطيف إنك مش لوحدك، وإن ضحكتك أحلى بكتير من أي زعل. — <strong>أحمد</strong>
+      </div>
+    </section>
+
+    <!-- الرسايل المتجددة -->
+    <section class="mood-card" id="moodCard">
+      <div class="mood-tag" id="moodTag">كلمة عالسريع</div>
+      <div class="mood-text" id="moodText">اضغطي «طلّعلي رسالة» وهتشوفي حاجة تروق مودك.</div>
+    </section>
+
+    <!-- أزرار التفاعل -->
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="nextMsgBtn">طلّعلي رسالة تانية 💫</button>
+      <button type="button" class="btn btn-soft" id="toggleStarsBtn">فقّعي النجوم ⭐</button>
+      <button type="button" class="btn btn-soft" id="toggleBreathBtn">نَفَس عميق 🌿</button>
+    </div>
+
+    <!-- لعبة تفقّع النجوم -->
+    <section class="panel" id="starsPanel">
+      <div class="star-arena" id="starArena"></div>
+      <div class="pop-result" id="popResult">المسي أي نجمة بتطير عشان تفقعيها وتاخدي رسالة!</div>
+    </section>
+
+    <!-- تمرين التنفس -->
+    <section class="panel" id="breathPanel">
+      <div class="breath-wrap">
+        <div class="breath-circle"></div>
+        <div class="breath-text" id="breathText">خدي شهيق هادي (4 ثواني)...</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      معمولة مخصوص عشان تضحكي — <strong>أحمد</strong>
+    </footer>
+  </main>
+
+  <script>
+    // ===== صوت مدمج خفيف (Web Audio API) =====
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundOn) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playChime(freq, endFreq, duration = 0.22, type = "sine", vol = 0.1) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const soundToggle = document.getElementById("soundToggle");
+    soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "🔊 صوت" : "🔇 صامت";
+      if (soundOn) playChime(520, 680, 0.14);
+    });
+
+    // ===== نجوم الخلفية =====
+    const ambientStars = document.getElementById("ambientStars");
+    for (let i = 0; i < 38; i++) {
+      const s = document.createElement("span");
+      s.className = "ambient-dot";
+      const size = (1.5 + Math.random() * 2.5).toFixed(1) + "px";
+      s.style.width = size;
+      s.style.height = size;
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDuration = (2 + Math.random() * 3.5) + "s";
+      s.style.animationDelay = (-Math.random() * 4) + "s";
+      ambientStars.appendChild(s);
+    }
+
+    // ===== مفرقعات / كونفيتي =====
+    const confettiLayer = document.getElementById("confettiLayer");
+    function burstConfetti(originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+      const colors = ["#f6c96b", "#ff7eb3", "#6ef3c5", "#a78bfa", "#ffffff"];
+      for (let i = 0; i < 24; i++) {
+        const c = document.createElement("span");
+        c.className = "confetti";
+        c.style.left = originX + "px";
+        c.style.top = originY + "px";
+        c.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+        const dist = 70 + Math.random() * 130;
+        c.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        c.style.setProperty("--ty", Math.sin(angle) * dist + 40 + "px");
+        confettiLayer.appendChild(c);
+        setTimeout(() => c.remove(), 1900);
+      }
+    }
+
+    // ===== الظرف السري =====
+    const envelopeBox = document.getElementById("envelopeBox");
+    const envIcon = document.getElementById("envIcon");
+    const envLabel = document.getElementById("envLabel");
+    envelopeBox.addEventListener("click", (e) => {
+      const opening = !envelopeBox.classList.contains("open");
+      envelopeBox.classList.toggle("open");
+      envIcon.textContent = opening ? "💖" : "💌";
+      envLabel.textContent = opening ? "اضغطي تاني لو عايزة تقفلي الظرف" : "اضغطي هنا عشان تفتحي الظرف";
+      if (opening) {
+        playChime(440, 880, 0.28, "triangle", 0.12);
+        burstConfetti(e.clientX, e.clientY);
+      }
+    });
+
+    // ===== الرسايل المتجددة (مكس هزار + دفا) =====
+    const messages = [
+      { tag: "هزار خفيف 😄", text: "قررت أعملك الصفحة دي بدل ما أقولك «معلش» وتقوليلي «تمام» وتخلص القعدة." },
+      { tag: "كلام بجد 💛", text: "مش كل يوم لازم يبقى مثالي، عادي تتعبي شوية وترجعي أقوى وأهدى." },
+      { tag: "تذكير سريع ⚡", text: "لو المشكلة ملهاش حل دلوقتي، خلاص متشغليش بالك بيها النهاردة.. خليها لبكرة وهي هتتحل أو هتبان أهون." },
+      { tag: "فاصل ضحك ✨", text: "مفيش زعل يستاهل يخلي نورين تقعد ساكتة ومبوزة.. ده ضد القوانين الطبيعية أصلاً!" },
+      { tag: "مواساة هادية 🌙", text: "خدي الأمور واحدة واحدة، وافتكري إن الحاجات الحلوة بتيجي بعد الأيام التقيلة." },
+      { tag: "من الآخر 🎯", text: "روقي بقى وابتسمي.. عشان المزاج الحلو لايق عليكي أكتر بكتير." }
+    ];
+
+    let msgIdx = -1;
+    const moodCard = document.getElementById("moodCard");
+    const moodTag = document.getElementById("moodTag");
+    const moodText = document.getElementById("moodText");
+
+    document.getElementById("nextMsgBtn").addEventListener("click", () => {
+      msgIdx = (msgIdx + 1) % messages.length;
+      playChime(520, 660, 0.14, "sine", 0.09);
+      moodCard.style.transform = "scale(0.97)";
+      setTimeout(() => {
+        moodTag.textContent = messages[msgIdx].tag;
+        moodText.textContent = messages[msgIdx].text;
+        moodCard.style.transform = "scale(1)";
+      }, 130);
+    });
+
+    // ===== لعبة تفقّع النجوم =====
+    const starsPanel = document.getElementById("starsPanel");
+    const breathPanel = document.getElementById("breathPanel");
+    const starArena = document.getElementById("starArena");
+    const popResult = document.getElementById("popResult");
+    const starMessages = [
+      "واحدة زعل راحت في داهية! ✨",
+      "أحسن حاجة في اليوم: إنك لسه صامدة 💛",
+      "نجمة + ضحكة = مود متجدد 😄",
+      "الدنيا أهدى مما بتفكري بكتير 🌙",
+      "خليكي رايقة، القادم أحلى بجد 💫"
+    ];
+
+    function spawnStars() {
+      starArena.innerHTML = "";
+      const icons = ["⭐", "🌟", "💫", "✨", "💖"];
+      for (let i = 0; i < 6; i++) {
+        const star = document.createElement("span");
+        star.className = "pop-star";
+        star.textContent = icons[i % icons.length];
+        star.style.left = (10 + Math.random() * 76) + "%";
+        star.style.top = (14 + Math.random() * 64) + "%";
+        star.style.animationDelay = (-Math.random() * 2) + "s";
+        star.addEventListener("click", (e) => {
+          playChime(680, 1020, 0.16, "triangle", 0.1);
+          burstConfetti(e.clientX, e.clientY);
+          popResult.textContent = starMessages[Math.floor(Math.random() * starMessages.length)];
+          star.remove();
+          if (starArena.children.length === 0) {
+            setTimeout(spawnStars, 700);
+          }
+        });
+        starArena.appendChild(star);
+      }
+    }
+
+    document.getElementById("toggleStarsBtn").addEventListener("click", () => {
+      breathPanel.classList.remove("show");
+      const show = starsPanel.classList.toggle("show");
+      if (show) {
+        playChime(480, 620, 0.14);
+        spawnStars();
+      }
+    });
+
+    // ===== تمرين التنفس =====
+    const breathText = document.getElementById("breathText");
+    let breathTimer = null;
+    document.getElementById("toggleBreathBtn").addEventListener("click", () => {
+      starsPanel.classList.remove("show");
+      const show = breathPanel.classList.toggle("show");
+      clearInterval(breathTimer);
+      if (!show) return;
+
+      const steps = ["شهيق هادي (4 ثواني)...", "احبسي النفس بالراحة...", "زفير.. وطلّعي أي ضيقة..."];
+      let step = 0;
+      breathText.textContent = steps[0];
+      breathTimer = setInterval(() => {
+        step = (step + 1) % steps.length;
+        breathText.textContent = steps[step];
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
